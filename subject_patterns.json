@@ -1,0 +1,80 @@
+{
+  "_doc": "Regras por padrão de subject. Aplicadas DEPOIS das sender_rules mas ANTES da IA. Regex case-insensitive.",
+  "_format": {
+    "pattern": "Regex aplicado ao subject (case-insensitive)",
+    "category": "Label de categoria (opcional, override sender_rules)",
+    "priority": "Label de prioridade (opcional, override sender_rules)",
+    "action": "archive (opcional)",
+    "auto_archive_after_hours": "Auto-archive se email tiver mais de N horas (opcional)",
+    "note": "Descrição interna"
+  },
+
+  "patterns": [
+    {
+      "id": "payment_failed",
+      "pattern": "payment.*unsuccessful|pagamento.*não.*êxito|pagamento.*recusado|update.*payment.*info|recuperação|please update your payment|renovação.*não.*êxito|suspen[sd].*pagamento|unable.*processed.*payment",
+      "priority": "📌 Needs Action",
+      "note": "Pagamento falhado — sempre Needs Action independente do remetente"
+    },
+    {
+      "id": "invoice_receipt",
+      "pattern": "\\binvoice\\b|\\bfatura\\b|\\bfaturação\\b|\\breceipt\\b|\\brecibo\\b|your.*invoice.*available",
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "Facturas e recibos — financeiro + FYI"
+    },
+    {
+      "id": "verification_otp",
+      "pattern": "verify your email|código de verificação|código de confirmação|confirmação de email|confirm.*email|verificar.*identidade|verify your identity",
+      "priority": "ℹ️ FYI Only",
+      "auto_archive_after_hours": 24,
+      "note": "Códigos de verificação — FYI, auto-archive após 24h"
+    },
+    {
+      "id": "password_reset",
+      "pattern": "reset.*password|redefinir.*password|password.*updated|password.*changed|password.*alterada|password.*reset",
+      "priority": "ℹ️ FYI Only",
+      "auto_archive_after_hours": 24,
+      "note": "Reset/mudança password — FYI, auto-archive após 24h"
+    },
+    {
+      "id": "security_alert",
+      "pattern": "alerta.*segurança|security.*alert|new.*login|novo.*início.*sessão|new.*device|novo.*dispositivo|two.step.*authentication|sessão.*novo.*dispositivo",
+      "priority": "ℹ️ FYI Only",
+      "auto_archive_after_hours": 72,
+      "note": "Alertas segurança/login — FYI, auto-archive após 3 dias"
+    },
+    {
+      "id": "terms_conditions",
+      "pattern": "terms.*conditions|T&C|termos.*condições|privacy.*policy|atualização.*termos",
+      "priority": "ℹ️ FYI Only",
+      "action": "archive",
+      "note": "Updates de T&C — nunca urgente, archive"
+    },
+    {
+      "id": "credit_card_expired",
+      "pattern": "card.*expir|cartão.*expirado|creditcard.*expired|update.*card",
+      "priority": "📌 Needs Action",
+      "note": "Cartão expirado — precisa de acção"
+    },
+    {
+      "id": "subscription_cancelled",
+      "pattern": "subscrição.*cancel|subscription.*cancel|account.*suspend|conta.*suspens",
+      "priority": "📌 Needs Action",
+      "note": "Subscrição cancelada/suspensa — precisa acção"
+    },
+    {
+      "id": "server_created",
+      "pattern": "server.*created|deploy.*success|build.*success",
+      "priority": "ℹ️ FYI Only",
+      "note": "Notificações de deploy/server — info only"
+    },
+    {
+      "id": "welcome_signup",
+      "pattern": "bem.vindo|welcome|get.*started|complete.*regist",
+      "priority": "ℹ️ FYI Only",
+      "auto_archive_after_hours": 168,
+      "note": "Welcome emails — FYI, archive após 1 semana"
+    }
+  ]
+}

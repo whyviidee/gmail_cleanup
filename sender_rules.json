@@ -1,0 +1,1362 @@
+{
+  "_doc": "Regras determinísticas por domínio/email. Bypass total à IA. Gerado pela análise de 500 emails.",
+  "_format": {
+    "category": "Nome exacto do label de categoria",
+    "priority": "Prioridade default (opcional)",
+    "action": "archive|spam|trash (opcional)",
+    "note": "Nota interna (opcional)"
+  },
+  "domains": {
+    "__GAMBLING_BLACKLIST__": "--- Apostas / Gambling → Spam directo ---",
+    "email.leon.bet": {
+      "category": "🚫 Spam",
+      "action": "spam",
+      "note": "LEON casino"
+    },
+    "leon.bet": {
+      "category": "🚫 Spam",
+      "action": "spam",
+      "note": "LEON casino"
+    },
+    "betify.com": {
+      "category": "🚫 Spam",
+      "action": "spam",
+      "note": "Betify casino"
+    },
+    "emails.betclic.pt": {
+      "category": "🚫 Spam",
+      "action": "spam",
+      "note": "Betclic apostas"
+    },
+    "checkmategaming.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Gaming tournaments promo"
+    },
+    "__PROMOS_SPAM__": "--- Promos repetitivas → Archive ---",
+    "myheritage.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "ADN promos"
+    },
+    "pushapp.pro": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Fly4free promos"
+    },
+    "newsletter.rumbo.pt": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Rumbo viagens promo"
+    },
+    "go.buildwithai.io": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "BuildWithAI course promos"
+    },
+    "creatorimpact.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "AI art promos"
+    },
+    "djdrops247.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "DJ drops promos"
+    },
+    "pizzahut.pt": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Pizza promo"
+    },
+    "steampowered.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Steam promos"
+    },
+    "insta360-news.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Insta360 promos"
+    },
+    "globaldata.pt": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "GlobalData promos"
+    },
+    "mailing.boilerroom.tv": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Boiler Room events/promos"
+    },
+    "__FINANCAS__": "--- Finanças & Bancos ---",
+    "activobank.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "ActivoBank docs/extractos"
+    },
+    "e-mail.activobank.pt": {
+      "category": "📰 Newsletters",
+      "action": "archive",
+      "note": "ActivoBank newsletters/promos"
+    },
+    "santander.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "Santander docs"
+    },
+    "oney.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "note": "Oney cartão - pode ter Needs Action"
+    },
+    "321credito.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only"
+    },
+    "at.gov.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "note": "Autoridade Tributária"
+    },
+    "revolut.com": {
+      "category": "🏦 Finanças & Bancos",
+      "note": "Revolut - default financas"
+    },
+    "viaverde.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only"
+    },
+    "extracto.viaverde.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only"
+    },
+    "vodafone.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "note": "Vodafone facturas"
+    },
+    "__CONTAS_SERVICOS__": "--- Contas & Serviços ---",
+    "accounts.google.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Google security alerts"
+    },
+    "mail.instagram.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "microsoft.com": {
+      "category": "📋 Contas & Serviços",
+      "note": "Microsoft - pode ser pagamento falhado"
+    },
+    "mail.formula1.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "amen.pt": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Amen hosting"
+    },
+    "account.netflix.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "account.beatport.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "tos.beatport.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "brave.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "moloni.pt": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "oscar-app.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "clientes.nos.pt": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "verify.signin.aws": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "dashlane.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "mail.pencil.dev": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "openrouter.ai": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "email.apple.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "amazonaws.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "notify.docker.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "uber.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "glovoapp.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "exitlag.com": {
+      "category": "📋 Contas & Serviços",
+      "note": "ExitLag - pode ter pagamento falhado"
+    },
+    "linkedin.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "__DEV_TECH__": "--- Dev & Tech ---",
+    "stripe.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Stripe notificações dev"
+    },
+    "github.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "firecrawl.dev": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "render.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "mail.beehiiv.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "supabase.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "mail.app.supabase.io": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "notify.cloudflare.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "info.vercel.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "vercel.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "hetzner.com": {
+      "category": "🛠️ Dev & Tech",
+      "note": "Hetzner server - pode ter invoice/action"
+    },
+    "expo.dev": {
+      "category": "🛠️ Dev & Tech",
+      "note": "Expo builds/alerts"
+    },
+    "n8n.io": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "transactional.n8n.io": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "lovable.dev": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Lovable AI dev tool"
+    },
+    "__TRABALHO__": "--- Trabalho ---",
+    "esnlisboa.org": {
+      "category": "💼 Trabalho",
+      "note": "ESN Lisboa"
+    },
+    "newsheet.pt": {
+      "category": "💼 Trabalho",
+      "note": "Newsheet / Rebel Village"
+    },
+    "lebull.zendesk.com": {
+      "category": "💼 Trabalho",
+      "priority": "ℹ️ FYI Only",
+      "note": "LeBull nightclub"
+    },
+    "__PESSOAL__": "--- Pessoal ---",
+    "regibox.pt": {
+      "category": "👤 Pessoal",
+      "priority": "ℹ️ FYI Only",
+      "note": "Sthenos ginásio"
+    },
+    "bilheteira.cinemas.nos.pt": {
+      "category": "👤 Pessoal",
+      "priority": "ℹ️ FYI Only",
+      "note": "Cinema NOS"
+    },
+    "twitch.tv": {
+      "category": "👤 Pessoal",
+      "priority": "ℹ️ FYI Only",
+      "note": "Twitch gaming/streaming"
+    },
+    "streamelements.com": {
+      "category": "👤 Pessoal",
+      "priority": "ℹ️ FYI Only",
+      "note": "StreamElements streaming tools"
+    },
+    "afronation.com": {
+      "category": "👤 Pessoal",
+      "priority": "ℹ️ FYI Only",
+      "note": "Afro Nation festival"
+    },
+    "skydiveportugal.pt": {
+      "category": "👤 Pessoal",
+      "priority": "ℹ️ FYI Only",
+      "note": "Skydive"
+    },
+    "faceit.com": {
+      "category": "👤 Pessoal",
+      "priority": "ℹ️ FYI Only",
+      "note": "FACEIT gaming"
+    },
+    "deviantart.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "DeviantArt"
+    },
+    "x.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "X/Twitter"
+    },
+    "link.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "__PROMOS_EXTRA__": "--- Mais Promos → Archive ---",
+    "email-tezenis.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Tezenis roupa promos"
+    },
+    "engage.ironman.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Ironman triathlon promos"
+    },
+    "driffle.email": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Driffle game keys promos"
+    },
+    "hrkgame.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "HRK game keys promos"
+    },
+    "heavyhits.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Heavy Hits record pool promos"
+    },
+    "email.ethantomas.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Ethan Tomas newsletter/promo"
+    },
+    "4389956.brevosend.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Brevo bulk sender promo"
+    },
+    "__FINANCAS_EXTRA__": "--- Mais Finanças ---",
+    "bancocredibom.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "Banco Credibom"
+    },
+    "klarna.com": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "Klarna pagamentos"
+    },
+    "__TRABALHO_EXTRA__": "--- Mais Trabalho ---",
+    "info.lebull.pt": {
+      "category": "💼 Trabalho",
+      "note": "LeBull nightclub"
+    },
+    "lebull.pt": {
+      "category": "💼 Trabalho",
+      "note": "LeBull nightclub"
+    },
+    "__DEV_EXTRA__": "--- Mais Dev & Tech ---",
+    "serato.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Serato DJ software"
+    },
+    "mail.vibecodeapp.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Vibe Code AI"
+    },
+    "auth-pm.instantdb.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "InstantDB auth"
+    },
+    "mail.cursor.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Cursor AI editor"
+    },
+    "bolt.eu": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Bolt rides"
+    },
+    "decathlon.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Decathlon promos"
+    },
+    "okseguros.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "OK Seguros"
+    },
+    "survey.flytap.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "TAP surveys/promos"
+    },
+    "flytap.com": {
+      "category": "✈️ Viagens & Booking",
+      "priority": "ℹ️ FYI Only",
+      "note": "TAP Air Portugal"
+    },
+    "bandlab.com": {
+      "category": "👤 Pessoal",
+      "priority": "ℹ️ FYI Only",
+      "note": "BandLab music"
+    },
+    "dominios.pt": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Dominios.pt hosting"
+    },
+    "acct.epicgames.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Epic Games account"
+    },
+    "email.epicgames.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Epic Games promos"
+    },
+    "dash-pm.instantdb.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "InstantDB dashboard"
+    },
+    "hey.instantdb.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "InstantDB"
+    },
+    "holmesplace.pt": {
+      "category": "👤 Pessoal",
+      "priority": "ℹ️ FYI Only",
+      "note": "Holmes Place gym"
+    },
+    "comunicacao.vivagym.com": {
+      "category": "👤 Pessoal",
+      "priority": "ℹ️ FYI Only",
+      "note": "Vivagym"
+    },
+    "image-line.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "FL Studio / Image-Line"
+    },
+    "mail1.ifop.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "IFOP surveys"
+    },
+    "sales.seabattle.se": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Sea Battle restaurant promos"
+    },
+    "cratehackers.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Crate Hackers DJ promos"
+    },
+    "discord.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Discord"
+    },
+    "attendium.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Attendium events"
+    },
+    "orbea.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Orbea bikes promos"
+    },
+    "mail.replit.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Replit"
+    },
+    "jerem.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Jerem fashion promos"
+    },
+    "mail.anthropic.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Anthropic general"
+    },
+    "__NEWSLETTERS__": "--- Newsletters ---",
+    "liamottley.com": {
+      "category": "📰 Newsletters",
+      "action": "archive",
+      "note": "Liam Ottley AI newsletter"
+    },
+    "skool.com": {
+      "category": "📰 Newsletters",
+      "action": "archive",
+      "note": "Skool community notifications"
+    },
+    "buildwithai.io": {
+      "category": "📰 Newsletters",
+      "action": "archive",
+      "note": "BuildWithAI newsletter"
+    },
+    "news.passeidireto.com": {
+      "category": "📰 Newsletters",
+      "action": "archive",
+      "note": "Passei Direto newsletter"
+    },
+    "__PROMOS_R3__": "--- Promos R3 ---",
+    "fastspring.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "FastSpring digital store"
+    },
+    "easol.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Easol events/tickets promo"
+    },
+    "mediamister.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "MediaMister social media promos"
+    },
+    "3371425.brevosend.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Brevo bulk sender"
+    },
+    "7876511.brevosend.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Brevo bulk sender"
+    },
+    "news.thefork.pt": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "TheFork restaurantes"
+    },
+    "email.stellantisandyou.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Stellantis carros"
+    },
+    "p.cdkeys.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "CDKeys game deals"
+    },
+    "musiclibrarytools.co.uk": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Music library tools"
+    },
+    "thebestpdf.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "PDF tool promos"
+    },
+    "__DEV_R3__": "--- Dev & Tech R3 ---",
+    "stackblitz.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "StackBlitz/Bolt"
+    },
+    "figma.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Figma"
+    },
+    "softr.io": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Softr no-code"
+    },
+    "jetbrains.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "JetBrains IDEs"
+    },
+    "__CONTAS_R3__": "--- Contas R3 ---",
+    "notifications.soundcloud.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "SoundCloud"
+    },
+    "wetransfer.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "WeTransfer"
+    },
+    "bandcamp.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Bandcamp music"
+    },
+    "fans.formula1.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "F1 Fan Zone"
+    },
+    "__PESSOAL_R3__": "--- Pessoal R3 ---",
+    "esnsweden.org": {
+      "category": "💼 Trabalho",
+      "note": "ESN Sweden"
+    },
+    "__VIAGENS__": "--- Viagens ---",
+    "booking.com": {
+      "category": "✈️ Viagens & Booking",
+      "priority": "ℹ️ FYI Only",
+      "note": "Booking.com"
+    },
+    "__GAMBLING_R4__": "--- Mais Gambling → Spam ---",
+    "bettilt.com": {
+      "category": "🚫 Spam",
+      "action": "spam",
+      "note": "Bettilt casino"
+    },
+    "solverde.pt": {
+      "category": "🚫 Spam",
+      "action": "spam",
+      "note": "Solverde casino"
+    },
+    "__PROMOS_R4__": "--- Promos R4 ---",
+    "istore.pt": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "iStore Apple promos"
+    },
+    "announcements.soundcloud.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "SoundCloud promos"
+    },
+    "kudotrade.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Kudo Trade promos"
+    },
+    "mwm-store.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "MWM DJ gear promos"
+    },
+    "genspark.ai": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "GenSpark AI promos"
+    },
+    "9748746.brevosend.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Brevo bulk"
+    },
+    "4529464.brevosend.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Brevo bulk"
+    },
+    "bimotordj.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Bimotor DJ gear"
+    },
+    "g.shopifyemail.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Shopify store promos"
+    },
+    "nvidia.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "NVIDIA promos"
+    },
+    "lexicondj.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Lexicon DJ promos"
+    },
+    "trysixth.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Sixth AI promos"
+    },
+    "sodadeent.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Soda Entertainment promos"
+    },
+    "__FINANCAS_R4__": "--- Finanças R4 ---",
+    "pagseguro.com": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "PagSeguro payments"
+    },
+    "credibom.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "Credibom"
+    },
+    "communications.paypal.com": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "PayPal"
+    },
+    "splitwise.com": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "Splitwise expenses"
+    },
+    "__CONTAS_R4__": "--- Contas R4 ---",
+    "facebookmail.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Facebook/Meta"
+    },
+    "serviset.pt": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Serviset"
+    },
+    "quicksign.fr": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "QuickSign"
+    },
+    "xceed.me": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Xceed nightlife"
+    },
+    "__DEV_R4__": "--- Dev R4 ---",
+    "resend.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Resend email API"
+    },
+    "resend.dev": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Resend"
+    },
+    "mail-service.vcows.net": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "vcows.net": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "__GAMBLING_R5__": "--- Gambling R5 ---",
+    "betano.pt": {
+      "category": "🚫 Spam",
+      "action": "spam",
+      "note": "Betano casino"
+    },
+    "__PROMOS_R5__": "--- Promos R5 ---",
+    "orders.temu.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Temu orders/promos"
+    },
+    "feedback.vodafone.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Vodafone surveys"
+    },
+    "e-mailing.deco.proteste.pt": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "DECO Proteste"
+    },
+    "g2a.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "G2A game keys"
+    },
+    "feedback.opinioes-verificadas.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Reviews surveys"
+    },
+    "maxemearesearch.max.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "HBO Max surveys"
+    },
+    "message.max.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "HBO Max promos"
+    },
+    "email.freeletics.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Freeletics promos"
+    },
+    "update.backmarket.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "BackMarket promos"
+    },
+    "info.ironman.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Ironman promos"
+    },
+    "telepizza.pt": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Telepizza promos"
+    },
+    "grvve.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Grvve music promos"
+    },
+    "digitaldjpool.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "DJ pool promos"
+    },
+    "own3d.tv": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "OWN3D streaming overlays"
+    },
+    "__CONTAS_R5__": "--- Contas R5 ---",
+    "vodafone.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Vodafone account"
+    },
+    "ticketswap.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "TicketSwap"
+    },
+    "service-mail.dazn.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "DAZN"
+    },
+    "email03.account.sony.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "PlayStation/Sony"
+    },
+    "guestlist.co": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Guestlist events"
+    },
+    "__FINANCAS_R5__": "--- Finanças R5 ---",
+    "spbseguros.com": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "SPB Seguros"
+    },
+    "info.sumeria.eu": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "Sumeria/Lydia fintech"
+    },
+    "__DEV_R5__": "--- Dev R5 ---",
+    "glideapps.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Glide no-code"
+    },
+    "ifttt.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "IFTTT automations"
+    },
+    "twilio.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Twilio"
+    },
+    "alphatheta.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "AlphaTheta/Pioneer DJ"
+    },
+    "__TRABALHO_R5__": "--- Trabalho R5 ---",
+    "beta-i.com": {
+      "category": "💼 Trabalho",
+      "note": "Beta-i innovation hub"
+    },
+    "usal.es": {
+      "category": "💼 Trabalho",
+      "priority": "ℹ️ FYI Only",
+      "note": "Univ Salamanca"
+    },
+    "__PROMOS_R6__": "--- Promos R6 ---",
+    "mobbin.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Mobbin design promos"
+    },
+    "newsletter.kepler-interactive.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Kepler games"
+    },
+    "macpaw.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "MacPaw software promos"
+    },
+    "email-falconeri.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Falconeri fashion"
+    },
+    "8917485.brevosend.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Brevo bulk"
+    },
+    "sanahotels.info": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Sana Hotels promos"
+    },
+    "info.thefork.pt": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "TheFork"
+    },
+    "cryptobrowser.network": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "CryptoBrowser promos"
+    },
+    "news.swappie.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Swappie phones"
+    },
+    "embark.email": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Embark promos"
+    },
+    "tokyojamaica.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Tokyo Jamaica events"
+    },
+    "chip7.pt": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Chip7 tech promos"
+    },
+    "partnerinfo.reserelaterat.email": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Booking partner promos"
+    },
+    "247551835.mailchimpapp.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Mailchimp promo"
+    },
+    "__CONTAS_R6__": "--- Contas R6 ---",
+    "streamlabs.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Streamlabs"
+    },
+    "account.tiktok.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "TikTok"
+    },
+    "contact.bandsintown.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Bandsintown"
+    },
+    "samsungcloud.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Samsung Cloud"
+    },
+    "notice.samsung-mail.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Samsung"
+    },
+    "auth.opera.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Opera browser"
+    },
+    "email.skrill.com": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "Skrill"
+    },
+    "fourvenues.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "FourVenues nightlife"
+    },
+    "ae.linktr.ee": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Linktree"
+    },
+    "__DEV_R6__": "--- Dev R6 ---",
+    "cursor.so": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Cursor AI old domain"
+    },
+    "netlify.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Netlify"
+    },
+    "paddle.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Paddle payments for devs"
+    },
+    "email.claude.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "Claude AI"
+    },
+    "__PESSOAL_R6__": "--- Pessoal R6 ---",
+    "bquarto.pt": {
+      "category": "👤 Pessoal",
+      "priority": "ℹ️ FYI Only",
+      "note": "BQuarto accommodation"
+    },
+    "__VIAGENS_R7__": "--- Viagens R7 ---",
+    "panasonic.aero": {
+      "category": "✈️ Viagens & Booking",
+      "priority": "ℹ️ FYI Only",
+      "note": "In-flight WiFi/entertainment"
+    },
+    "crm.aireuropa.com": {
+      "category": "✈️ Viagens & Booking",
+      "priority": "ℹ️ FYI Only",
+      "note": "Air Europa"
+    },
+    "aireuropa.com": {
+      "category": "✈️ Viagens & Booking",
+      "priority": "ℹ️ FYI Only",
+      "note": "Air Europa"
+    },
+    "newsletter.austrian.com": {
+      "category": "✈️ Viagens & Booking",
+      "action": "archive",
+      "note": "Austrian Airlines promos"
+    },
+    "__PROMOS_R7__": "--- Promos R7 ---",
+    "mail.equivalenza.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Equivalenza perfumes"
+    },
+    "triboup.pt": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "TriboUP promos"
+    },
+    "106985354.mailchimpapp.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Mailchimp"
+    },
+    "grvveevents.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Grvve Events"
+    },
+    "promocoes.vivagym.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Vivagym promos"
+    },
+    "m.info.burgerking.pt": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Burger King"
+    },
+    "oclean.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Oclean toothbrush"
+    },
+    "emails.islandcloud.co": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Island Cloud promos"
+    },
+    "emails.thanx.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "Thanx rewards"
+    },
+    "info.ebay.com": {
+      "category": "🛒 Promos & Ofertas",
+      "action": "archive",
+      "note": "eBay promos"
+    },
+    "__CONTAS_R7__": "--- Contas R7 ---",
+    "shotguntheapp.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "Shotgun events"
+    },
+    "ama.pt": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only",
+      "note": "AMA gov.pt"
+    },
+    "__FINANCAS_R7__": "--- Finanças R7 ---",
+    "hipay.com": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "HiPay payments"
+    },
+    "__TRABALHO_R7__": "--- Trabalho R7 ---",
+    "xpand-it.com": {
+      "category": "💼 Trabalho",
+      "note": "Xpand IT"
+    },
+    "djademar.pt": {
+      "category": "📰 Newsletters",
+      "note": "auto-learned"
+    },
+    "google.com": {
+      "category": "📋 Contas & Serviços",
+      "note": "auto-learned"
+    },
+    "info.beacons.ai": {
+      "category": "🛒 Promos & Ofertas",
+      "note": "auto-learned"
+    },
+    "gmail.com": {
+      "category": "📰 Newsletters",
+      "note": "auto-learned"
+    },
+    "mcdonalds.com": {
+      "category": "📋 Contas & Serviços",
+      "note": "auto-learned"
+    },
+    "mailersp1.binance.com": {
+      "category": "🔔 Notificações & Alertas",
+      "note": "auto-learned"
+    },
+    "update.strava.com": {
+      "category": "📋 Contas & Serviços",
+      "note": "auto-learned"
+    },
+    "pixiesetmail.com": {
+      "category": "📋 Contas & Serviços",
+      "note": "auto-learned"
+    },
+    "mail.bancobpi.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "note": "auto-learned"
+    },
+    "email.thefork.co.uk": {
+      "category": "✈️ Viagens & Booking",
+      "note": "auto-learned"
+    },
+    "rumbo.com": {
+      "category": "✈️ Viagens & Booking",
+      "note": "auto-learned"
+    },
+    "email.vivagym.com": {
+      "category": "📋 Contas & Serviços",
+      "note": "auto-learned"
+    },
+    "vemabet.com": {
+      "category": "🛒 Promos & Ofertas",
+      "note": "auto-learned"
+    },
+    "vibecodeapp.com": {
+      "category": "📋 Contas & Serviços",
+      "note": "auto-learned"
+    }
+  },
+  "emails": {
+    "__doc__": "Regras por email completo (para sub-remetentes dentro do mesmo domínio)",
+    "failed-payments@mail.anthropic.com": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "📌 Needs Action",
+      "note": "Anthropic pagamento falhado"
+    },
+    "card-expiring@mail.anthropic.com": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "📌 Needs Action"
+    },
+    "invoice+statements@mail.anthropic.com": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "Anthropic recibos"
+    },
+    "noreply@email.openai.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "noreply@tm.openai.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "📌 Needs Action",
+      "note": "OpenAI key disabled etc"
+    },
+    "payments-noreply@google.com": {
+      "category": "🏦 Finanças & Bancos",
+      "note": "Google Payments - facturas GCP"
+    },
+    "noreply@payments.google.com": {
+      "category": "🏦 Finanças & Bancos"
+    },
+    "noreply-payments@google.com": {
+      "category": "🏦 Finanças & Bancos"
+    },
+    "googleplay-noreply@google.com": {
+      "category": "📋 Contas & Serviços",
+      "note": "Google Play subscrições"
+    },
+    "googleone-updates-noreply@google.com": {
+      "category": "📋 Contas & Serviços"
+    },
+    "googleone-noreply@google.com": {
+      "category": "📋 Contas & Serviços"
+    },
+    "googlecloud@google.com": {
+      "category": "🛠️ Dev & Tech"
+    },
+    "antigravity-noreply@google.com": {
+      "category": "🛠️ Dev & Tech"
+    },
+    "billing@hetzner.com": {
+      "category": "🏦 Finanças & Bancos",
+      "note": "Hetzner invoice"
+    },
+    "support@hetzner.com": {
+      "category": "🛠️ Dev & Tech"
+    },
+    "no-reply@agendadj.pt": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only",
+      "note": "AgendaDJ system emails (teu produto)"
+    },
+    "suporte@agendadj.pt": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "recuperacao@oney.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "📌 Needs Action",
+      "note": "Oney recuperação pagamento"
+    },
+    "oney_noreply@oney.pt": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only"
+    },
+    "secure-support@expo.dev": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "📌 Needs Action",
+      "note": "Expo billing alerts"
+    },
+    "noreply@business.facebook.com": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "ℹ️ FYI Only",
+      "note": "Meta Ads recibos"
+    },
+    "noreply-admanager@google.com": {
+      "category": "🛠️ Dev & Tech",
+      "priority": "ℹ️ FYI Only"
+    },
+    "no-reply@google.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "noreply@google.com": {
+      "category": "📋 Contas & Serviços",
+      "priority": "ℹ️ FYI Only"
+    },
+    "failed-payments@stripe.com": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "📌 Needs Action",
+      "note": "Stripe pagamento falhado"
+    },
+    "failed-payments@mail.cursor.com": {
+      "category": "🏦 Finanças & Bancos",
+      "priority": "📌 Needs Action",
+      "note": "Cursor pagamento falhado"
+    }
+  }
+}}

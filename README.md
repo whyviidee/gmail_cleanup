@@ -1,12 +1,13 @@
-# Gmail Cleanup — CHIMOCO Edition
+# Gmail Cleanup — CHIMOCO Edition v3
 
-O canivete suíço do Gmail. Organiza, prioriza, responde e limpa a caixa de entrada com IA.
+O canivete suíço do Gmail. Organiza, prioriza, responde e limpa a caixa de entrada.
+Sender Rules + Subject Patterns + IA (fallback) + Learning Mode.
 
 ---
 
 ## Requisitos
 
-- Python 3.10+
+- Python 3.11+
 - Conta Google (Gmail)
 - Chave OpenAI (para as funcionalidades de IA)
 
@@ -55,16 +56,69 @@ No menu, escolhe **S — Setup & Onboarding** e segue as instruções:
 
 ---
 
+## Como funciona (v3)
+
+Pipeline de 4 fases para cada email:
+
+1. **Sender Rules** (`sender_rules.json`) — regras fixas por domínio/email. Bypass total à IA. 150+ domínios mapeados.
+2. **Subject Patterns** (`subject_patterns.json`) — regex no subject para prioridade automática (pagamentos falhados, OTPs, resets, etc.).
+3. **IA** (OpenAI gpt-4o-mini) — fallback inteligente para emails sem regra. 8 workers paralelos.
+4. **Learning Mode** — quando a IA classifica, guarda o domínio no `sender_rules.json` para próxima vez não precisar de IA.
+
+### Extras automáticos
+
+- **Auto-archive temporal** — códigos de verificação >24h, alertas login >3d → arquivo automático
+- **Gambling blacklist** — casinos/apostas detectados → spam directo
+- **Prioridade inline** — regras determinísticas aplicam categoria + prioridade numa só passagem
+
+### Categorias
+
+| Label | Descrição |
+|-------|-----------|
+| 📰 Newsletters | Newsletters e digests |
+| 🛒 Promos & Ofertas | Promos, descontos, marketing |
+| 💼 Trabalho | Emails profissionais |
+| 🏦 Finanças & Bancos | Bancos, pagamentos, facturas |
+| 🔔 Notificações & Alertas | Alertas de sistema, segurança |
+| 👤 Pessoal | Emails pessoais |
+| 🛠️ Dev & Tech | Ferramentas dev, APIs, hosting |
+| 📋 Contas & Serviços | Contas online, subscrições |
+| ✈️ Viagens & Booking | Voos, hotéis, reservas |
+
+### Prioridades
+
+| Label | Significado |
+|-------|-------------|
+| ⚡ Needs Reply | Precisa de resposta |
+| 📌 Needs Action | Precisa de acção (pagamento, etc.) |
+| ℹ️ FYI Only | Só informativo |
+
+---
+
 ## Ficheiros do projecto
 
 | Ficheiro | Descrição |
 |----------|-----------|
-| `gmail_cleanup.py` | Script principal |
+| `gmail_cleanup.py` | Script principal (~2600 linhas) |
+| `updategmail.py` | Processar emails novos rapidamente |
+| `sender_rules.json` | Regras por domínio/email — 150+ regras (partilhável como template) |
+| `subject_patterns.json` | Regras por padrão de subject — 10 patterns (partilhável) |
 | `credentials.json` | Credenciais da app Google Cloud (partilhável) |
 | `token.json` | **PESSOAL** — token de acesso ao teu Gmail |
+| `user_config.json` | **PESSOAL** — perfil do utilizador |
 | `action_log.json` | **PESSOAL** — histórico de acções |
-| `gigs.db` | **PESSOAL** — base de dados do Gig Tracker |
 | `APAGARDADOSPESSOAIS.py` | Script para preparar para partilha |
+
+---
+
+## Performance (benchmarks reais)
+
+Testado com ~3500 emails:
+- **~2850 classificados por regras** (0 chamadas IA, 0 erros)
+- **~500 classificados por IA** (gpt-4o-mini, ~$0.03)
+- **~36 spam** enviados para lixo automaticamente
+- **~800+ arquivados** (promos, newsletters velhas, surveys)
+- **Tempo médio por batch de 500:** ~30s (regras) / ~3min (com IA)
 
 ---
 
@@ -76,7 +130,7 @@ No menu, escolhe **S — Setup & Onboarding** e segue as instruções:
 python APAGARDADOSPESSOAIS.py
 ```
 
-Isto apaga automaticamente os ficheiros com dados pessoais (`token.json`, `gigs.db`, `action_log.json`).
+Isto apaga automaticamente os ficheiros com dados pessoais (`token.json`, `action_log.json`, `user_config.json`).
 
 Depois podes copiar/zipar a pasta à vontade — não ficam dados teus.
 

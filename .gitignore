@@ -1,4 +1,5 @@
 # Ficheiros pessoais — NUNCA fazer commit disto
+credentials.json
 token.json
 user_config.json
 action_log.json

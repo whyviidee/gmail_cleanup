@@ -1,7 +1,7 @@
 """
-Gmail Cleanup Script — CHIMOCO Edition v2
+Gmail Cleanup Script — CHIMOCO Edition v3
 O canivete suíço do Gmail. Organiza, prioriza, responde, limpa.
-Skip inteligente: emails já processados são ignorados.
+Skip inteligente + Sender Rules + Subject Patterns + Learning Mode.
 """
 
 import os
@@ -36,8 +36,175 @@ DRY_RUN = False
 PARALLEL_FETCH = 12  # Fetch simultâneo de emails (Gmail API)
 PARALLEL_AI    = 8   # Chamadas OpenAI em paralelo
 
-# ─── ACTION LOG — Histórico de acções para Undo ──────────────────────
+# ─── SENDER RULES & SUBJECT PATTERNS — Regras determinísticas ─────────
 import json as _json
+
+SENDER_RULES_FILE = Path(__file__).parent / "sender_rules.json"
+SUBJECT_PATTERNS_FILE = Path(__file__).parent / "subject_patterns.json"
+
+_sender_rules = None  # lazy loaded
+_subject_patterns = None  # lazy loaded
+
+
+def load_sender_rules():
+    """Carrega sender_rules.json — regras determinísticas por domínio/email."""
+    global _sender_rules
+    if _sender_rules is not None:
+        return _sender_rules
+    if SENDER_RULES_FILE.exists():
+        try:
+            raw = _json.loads(SENDER_RULES_FILE.read_text(encoding="utf-8"))
+            _sender_rules = {
+                "domains": {k: v for k, v in raw.get("domains", {}).items()
+                           if isinstance(v, dict)},
+                "emails": {k.lower(): v for k, v in raw.get("emails", {}).items()
+                          if isinstance(v, dict)},
+            }
+        except Exception as e:
+            print(f"  ⚠️  Erro ao carregar sender_rules.json: {e}")
+            _sender_rules = {"domains": {}, "emails": {}}
+    else:
+        _sender_rules = {"domains": {}, "emails": {}}
+    return _sender_rules
+
+
+def load_subject_patterns():
+    """Carrega subject_patterns.json — regras por padrão de subject."""
+    global _subject_patterns
+    if _subject_patterns is not None:
+        return _subject_patterns
+    if SUBJECT_PATTERNS_FILE.exists():
+        try:
+            raw = _json.loads(SUBJECT_PATTERNS_FILE.read_text(encoding="utf-8"))
+            _subject_patterns = []
+            for p in raw.get("patterns", []):
+                try:
+                    _subject_patterns.append({
+                        **p,
+                        "_compiled": re.compile(p["pattern"], re.IGNORECASE),
+                    })
+                except re.error as re_err:
+                    print(f"  ⚠️  Regex inválido em pattern '{p.get('id')}': {re_err}")
+        except Exception as e:
+            print(f"  ⚠️  Erro ao carregar subject_patterns.json: {e}")
+            _subject_patterns = []
+    else:
+        _subject_patterns = []
+    return _subject_patterns
+
+
+def match_sender_rule(sender):
+    """Procura regra determinística para um remetente. Email > Domain."""
+    rules = load_sender_rules()
+    email = extract_sender_email(sender)
+    domain = email.split("@")[1] if "@" in email else ""
+
+    # 1. Match exacto por email completo
+    if email in rules["emails"]:
+        return rules["emails"][email]
+
+    # 2. Match por domínio (exacto)
+    if domain in rules["domains"]:
+        return rules["domains"][domain]
+
+    # 3. Match por subdomínio (ex: mail.anthropic.com → anthropic.com)
+    parts = domain.split(".")
+    for i in range(1, len(parts)):
+        parent = ".".join(parts[i:])
+        if parent in rules["domains"]:
+            return rules["domains"][parent]
+
+    return None
+
+
+def match_subject_patterns(subject, email_age_hours=0):
+    """Procura subject patterns que fazem match. Retorna lista de matches."""
+    patterns = load_subject_patterns()
+    matches = []
+    for p in patterns:
+        if p["_compiled"].search(subject):
+            match_info = {k: v for k, v in p.items() if not k.startswith("_")}
+            # Check auto-archive temporal
+            auto_hours = p.get("auto_archive_after_hours", 0)
+            if auto_hours > 0 and email_age_hours > auto_hours:
+                match_info["_should_auto_archive"] = True
+            matches.append(match_info)
+    return matches
+
+
+def deterministic_classify(sender, subject, email_age_hours=0):
+    """Tenta classificar sem IA. Retorna (category, priority, action) ou None."""
+    result = {"category": None, "priority": None, "action": None, "source": None}
+
+    # 1. Sender rules (mais específico)
+    sender_rule = match_sender_rule(sender)
+    if sender_rule:
+        result["category"] = sender_rule.get("category")
+        result["priority"] = sender_rule.get("priority")
+        result["action"] = sender_rule.get("action")
+        result["source"] = "sender_rule"
+
+    # 2. Subject patterns (podem override/enriquecer)
+    subject_matches = match_subject_patterns(subject, email_age_hours)
+    for sm in subject_matches:
+        # Subject pattern category só faz override se sender_rule não definiu
+        if sm.get("category") and not result["category"]:
+            result["category"] = sm["category"]
+        # Subject pattern priority faz override sempre (mais específico)
+        if sm.get("priority"):
+            result["priority"] = sm["priority"]
+        # Action: archive/spam do pattern
+        if sm.get("action"):
+            result["action"] = sm["action"]
+        # Auto-archive temporal
+        if sm.get("_should_auto_archive"):
+            result["action"] = "archive"
+        if not result["source"]:
+            result["source"] = f"pattern:{sm.get('id', '?')}"
+
+    # Spam do sender_rule → bypass total
+    if result["category"] == "🚫 Spam":
+        return result
+
+    # Se não temos categoria, não é determinístico → IA decide
+    if not result["category"]:
+        return None
+
+    return result
+
+
+def save_learned_rule(sender, category):
+    """Learning mode: guarda domínio→categoria quando a IA classifica."""
+    rules = load_sender_rules()
+    email = extract_sender_email(sender)
+    domain = email.split("@")[1] if "@" in email else ""
+
+    if not domain:
+        return
+
+    # Só aprende se o domínio não tem regra ainda
+    if email in rules["emails"] or domain in rules["domains"]:
+        return
+
+    # Não aprender Spam (precisa de confirmação humana)
+    if "Spam" in (category or ""):
+        return
+
+    # Adicionar ao ficheiro
+    rules["domains"][domain] = {"category": category, "note": "auto-learned"}
+
+    try:
+        raw = _json.loads(SENDER_RULES_FILE.read_text(encoding="utf-8"))
+        raw["domains"][domain] = {"category": category, "note": "auto-learned"}
+        SENDER_RULES_FILE.write_text(
+            _json.dumps(raw, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+    except Exception:
+        pass  # falha silenciosa no learning
+
+
+# ─── ACTION LOG — Histórico de acções para Undo ──────────────────────
 ACTION_LOG_FILE = Path(__file__).parent / "action_log.json"
 _action_log = []      # lista de sessões [{id, ts, name, actions:[...]}]
 _current_session = None
@@ -215,14 +382,24 @@ TRUSTED_DOMAINS = [
     "vercel.com", "netlify.com", "render.com", "heroku.com",
     "aws.amazon.com", "amazonses.com", "stripe.com", "twilio.com",
     "sendgrid.net", "mailchimp.com",
+    "expo.dev", "cloudflare.com", "supabase.com", "supabase.io",
+    "hetzner.com", "openai.com", "openrouter.ai", "anthropic.com",
+    "firecrawl.dev", "pencil.dev", "n8n.io", "beehiiv.com",
     # Finanças PT
     "millenniumbcp.pt", "cgd.pt", "novobanco.pt", "bancosantander.pt",
     "mbway.pt", "ifthenpay.com", "easypay.pt",
+    "activobank.pt", "santander.pt", "oney.pt", "revolut.com",
+    "viaverde.pt", "at.gov.pt", "321credito.pt", "moloni.pt",
+    # Telecoms / Serviços PT
+    "vodafone.pt", "nos.pt",
+    # DJ / Música
+    "beatport.com", "beatsource.com", "formula1.com",
     # Outros serviços comuns
     "linkedin.com", "facebook.com", "instagram.com", "twitter.com",
     "spotify.com", "netflix.com", "dropbox.com", "notion.so",
     "slack.com", "zoom.us", "loom.com",
-    "paypal.com", "wise.com", "revolut.com",
+    "paypal.com", "wise.com", "uber.com",
+    "amen.pt", "dashlane.com", "brave.com", "exitlag.com",
 ]
 
 # Contactos VIP (adiciona os teus aqui)
@@ -246,18 +423,24 @@ def _fetch_message(msg_id, our_label_ids):
     svc = _thread_service()
     msg = svc.users().messages().get(userId="me", id=msg_id, format="full").execute()
     if has_our_labels(msg.get("labelIds", []), our_label_ids):
-        return msg_id, None, None, None, None, True  # skipped
+        return msg_id, None, None, None, None, 0, True  # skipped
     headers = msg.get("payload", {}).get("headers", [])
     subject = get_header(headers, "Subject") or "(sem assunto)"
     sender  = get_header(headers, "From")    or "(desconhecido)"
     body    = get_body_text(msg.get("payload", {}))
     travel  = is_travel_domain(sender)
-    return msg_id, sender, subject, body, travel, False
+    # Calcular idade do email em horas (para auto-archive temporal)
+    ts_ms = int(msg.get("internalDate", 0))
+    age_hours = (datetime.now().timestamp() - ts_ms / 1000) / 3600 if ts_ms else 0
+    return msg_id, sender, subject, body, travel, age_hours, False
 
 
 def _classify_email(client, msg_id, sender, subject, body, travel):
     """Classifica 1 email com IA — corre em paralelo nos workers."""
     category = ai_categorize(client, sender, subject, body, travel)
+    # Learning mode: guarda a classificação da IA para próxima vez
+    if category and category != "🚫 Spam":
+        save_learned_rule(sender, category)
     return msg_id, sender, subject, category
 
 
@@ -776,15 +959,24 @@ Newsletters:
 def cmd_organizar(service, limit=500):
     print("\n" + "=" * 60)
     print("  1 — ORGANIZAR EMAILS EM CATEGORIAS COLORIDAS")
-    print("  Labels com cores + Spam → lixo + Promos → arquivo")
+    print("  Sender Rules → Subject Patterns → IA (fallback)")
     print("=" * 60)
 
-    client = get_openai_client()
-    if not client:
-        return
+    # Pré-carregar regras determinísticas
+    sr = load_sender_rules()
+    sp = load_subject_patterns()
+    sr_count = len(sr["domains"]) + len(sr["emails"])
+    sp_count = len(sp)
+    print(f"\n  Regras carregadas: {sr_count} sender rules, {sp_count} subject patterns")
 
     start_session("1 — Organizar")
     label_ids = prepare_category_labels(service)
+
+    # Preparar label de prioridade (para aplicar junto quando determinístico)
+    priority_label_ids = {}
+    for pl in PRIORITY_LABELS:
+        colors = PRIORITY_COLORS[pl]
+        priority_label_ids[pl] = get_or_create_label_with_color(service, pl, colors["bg"], colors["text"])
 
     all_labels_map = get_all_label_names(service)
     our_label_ids = {lid for lid, name in all_labels_map.items() if name in ALL_OUR_LABELS}
@@ -796,13 +988,16 @@ def cmd_organizar(service, limit=500):
 
     stats = {cat: 0 for cat in CATEGORIES.keys()}
     stats["🚫 Spam (pendente)"] = 0
+    stats["🚫 Spam (auto)"] = 0
     stats["📦 Arquivado"] = 0
     stats["⏭️ Já processado"] = 0
+    stats["🎯 Regras (sem IA)"] = 0
+    stats["🤖 IA"] = 0
     stats["Erro"] = 0
 
     # ── FASE 1: Fetch paralelo ───────────────────────────────────────
-    print(f"\n[Fase 1/3] A fazer fetch de {total} emails em paralelo ({PARALLEL_FETCH} workers)...")
-    fetched = {}   # msg_id → (sender, subject, body, travel)
+    print(f"\n[Fase 1/4] A fazer fetch de {total} emails em paralelo ({PARALLEL_FETCH} workers)...")
+    fetched = {}   # msg_id → (sender, subject, body, travel, age_hours)
     skipped = 0
 
     msg_ids = [m["id"] for m in messages]
@@ -819,47 +1014,111 @@ def cmd_organizar(service, limit=500):
             progress_bar(done_count, total, skipped)
             try:
                 result = fut.result()
-                m_id, sender, subject, body, travel, was_skipped = result
+                m_id, sender, subject, body, travel, age_hours, was_skipped = result
                 if was_skipped:
                     stats["⏭️ Já processado"] += 1
                     skipped += 1
                 else:
-                    fetched[m_id] = (sender, subject, body, travel)
+                    fetched[m_id] = (sender, subject, body, travel, age_hours)
             except Exception as e:
                 stats["Erro"] += 1
 
-    to_classify = [(m_id, *v) for m_id, v in fetched.items()]
-    print(f"\n  Fetch completo: {len(to_classify)} para classificar, {skipped} já processados")
+    print(f"\n  Fetch completo: {len(fetched)} para classificar, {skipped} já processados")
 
-    # ── FASE 2: Classificação IA paralela ───────────────────────────
-    print(f"\n[Fase 2/3] A classificar com IA ({PARALLEL_AI} workers)...")
-    classified = {}   # msg_id → (sender, subject, category)
+    # ── FASE 2: Regras determinísticas (sem IA, instantâneo) ──────
+    print(f"\n[Fase 2/4] A aplicar regras determinísticas...")
+    determined = {}   # msg_id → (sender, subject, category, priority, action)
+    needs_ai = []     # [(msg_id, sender, subject, body, travel)]
+    spam_auto = []    # Spam de sender_rules (sem confirmação)
 
-    ai_futures = {}
-    with ThreadPoolExecutor(max_workers=PARALLEL_AI) as pool:
-        for m_id, sender, subject, body, travel in to_classify:
-            fut = pool.submit(_classify_email, client, m_id, sender, subject, body, travel)
-            ai_futures[fut] = m_id
+    for m_id, (sender, subject, body, travel, age_hours) in fetched.items():
+        det = deterministic_classify(sender, subject, age_hours)
+        if det and det["category"]:
+            determined[m_id] = (sender, subject, det["category"], det.get("priority"), det.get("action"))
+        else:
+            needs_ai.append((m_id, sender, subject, body, travel))
 
-        done_count = 0
-        ai_total = len(to_classify)
-        for fut in as_completed(ai_futures):
-            done_count += 1
-            progress_bar(done_count, ai_total, 0)
-            try:
-                m_id, sender, subject, category = fut.result()
-                classified[m_id] = (sender, subject, category)
-            except Exception as _fb_err:
-                print(f"  ⚠️  FALLBACK — PODE TER ACONTECIDO UM ERRO AQUI: {_fb_err}")
-                stats["Erro"] += 1
+    print(f"  🎯 Regras: {len(determined)} emails classificados sem IA")
+    print(f"  🤖 IA: {len(needs_ai)} emails precisam de IA")
+    stats["🎯 Regras (sem IA)"] = len(determined)
 
-    print(f"\n  Classificação completa: {len(classified)} emails")
+    # Aplicar regras determinísticas
+    det_processed = 0
+    for m_id, (sender, subject, category, priority, action) in determined.items():
+        det_processed += 1
 
-    # ── FASE 3: Aplicar labels (sequencial) ─────────────────────────
-    print(f"\n[Fase 3/3] A aplicar labels...")
-    spam_pending = []
+        # Spam auto (de sender_rules blacklist) → directo
+        if category == "🚫 Spam":
+            if action == "spam" and not DRY_RUN:
+                move_to_spam(service, m_id, sender, subject)
+                print(f"  [{det_processed}/{len(determined)}] 🚫→SPAM  {sender[:40]} | {subject[:40]}")
+                stats["🚫 Spam (auto)"] += 1
+            else:
+                spam_auto.append({"id": m_id, "sender": sender, "subject": subject})
+                stats["🚫 Spam (pendente)"] += 1
+            continue
+
+        if DRY_RUN:
+            print(f"  [{det_processed}/{len(determined)}] 🎯 {category[:20]:20s} {sender[:30]} [DRY RUN]")
+            stats[category] = stats.get(category, 0) + 1
+            continue
+
+        # Aplicar categoria
+        apply_label(service, m_id, label_ids[category], sender, subject)
+        stats[category] = stats.get(category, 0) + 1
+
+        # Aplicar prioridade se definida
+        if priority and priority in priority_label_ids:
+            apply_label(service, m_id, priority_label_ids[priority], sender, subject)
+
+        # Archive (da regra ou da categoria)
+        should_archive = action == "archive" or category in ARCHIVE_CATEGORIES
+        if should_archive:
+            archive_message(service, m_id, sender, subject)
+            stats["📦 Arquivado"] += 1
+            print(f"  [{det_processed}/{len(determined)}] 🎯 {category[:20]:20s} + Arquivo  {subject[:35]}")
+        else:
+            prio_tag = f" + {priority}" if priority else ""
+            print(f"  [{det_processed}/{len(determined)}] 🎯 {category[:20]:20s}{prio_tag}  {subject[:35]}")
+
+    # ── FASE 3: Classificação IA paralela (só para emails sem regra) ─
+    classified = {}
+    if needs_ai:
+        client = get_openai_client()
+        if not client:
+            print("  ⚠️  Sem OpenAI API key — emails sem regra ficam por classificar")
+        else:
+            print(f"\n[Fase 3/4] A classificar {len(needs_ai)} emails com IA ({PARALLEL_AI} workers)...")
+
+            ai_futures = {}
+            with ThreadPoolExecutor(max_workers=PARALLEL_AI) as pool:
+                for m_id, sender, subject, body, travel in needs_ai:
+                    fut = pool.submit(_classify_email, client, m_id, sender, subject, body, travel)
+                    ai_futures[fut] = m_id
+
+                done_count = 0
+                ai_total = len(needs_ai)
+                for fut in as_completed(ai_futures):
+                    done_count += 1
+                    progress_bar(done_count, ai_total, 0)
+                    try:
+                        m_id, sender, subject, category = fut.result()
+                        classified[m_id] = (sender, subject, category)
+                    except Exception as _fb_err:
+                        print(f"  ⚠️  FALLBACK — PODE TER ACONTECIDO UM ERRO AQUI: {_fb_err}")
+                        stats["Erro"] += 1
+
+            print(f"\n  IA classificou: {len(classified)} emails")
+            stats["🤖 IA"] = len(classified)
+    else:
+        print(f"\n[Fase 3/4] Não precisa de IA — todas as regras foram suficientes! 🎉")
+
+    # ── FASE 4: Aplicar labels da IA (sequencial) ────────────────────
+    spam_pending = list(spam_auto)  # juntar spam auto não-confirmado
     processed = 0
 
+    if classified:
+        print(f"\n[Fase 4/4] A aplicar labels da IA...")
     for m_id, (sender, subject, category) in classified.items():
         processed += 1
         print(f"\n  [{processed}/{len(classified)}] {sender[:50]}")
@@ -892,7 +1151,7 @@ def cmd_organizar(service, limit=500):
             print(f"    → {category} ✓")
 
     print(f"\n\n--- Organização completa ---")
-    print(f"  Processados: {processed} | Skipped: {skipped}")
+    print(f"  Processados: {len(determined) + len(classified)} | Skipped: {skipped}")
     for k, v in stats.items():
         if v > 0:
             print(f"  {k}: {v}")
@@ -934,12 +1193,8 @@ def cmd_organizar(service, limit=500):
 def cmd_prioridade(service, limit=500):
     print("\n" + "=" * 60)
     print("  2 — CLASSIFICAR PRIORIDADE (REPLY / ACTION / FYI)")
-    print("  Marca urgência nos emails que ficaram na inbox")
+    print("  Sender Rules → Subject Patterns → IA (fallback)")
     print("=" * 60)
-
-    client = get_openai_client()
-    if not client:
-        return
 
     start_session("2 — Prioridade")
     label_ids = prepare_priority_labels(service)
@@ -956,10 +1211,12 @@ def cmd_prioridade(service, limit=500):
 
     stats = {l: 0 for l in PRIORITY_LABELS}
     stats["⏭️ Já processado"] = 0
+    stats["🎯 Regras (sem IA)"] = 0
+    stats["🤖 IA"] = 0
     stats["Erro"] = 0
 
     # ── FASE 1: Fetch paralelo ───────────────────────────────────────
-    print(f"\n[Fase 1/2] A fazer fetch de {total} emails ({PARALLEL_FETCH} workers)...")
+    print(f"\n[Fase 1/3] A fazer fetch de {total} emails ({PARALLEL_FETCH} workers)...")
     fetched = {}   # msg_id → (sender, subject, body)
     skipped = 0
     msg_ids = [m["id"] for m in messages]
@@ -989,31 +1246,62 @@ def cmd_prioridade(service, limit=500):
     to_classify = [(m_id, *v) for m_id, v in fetched.items()]
     print(f"\n  Fetch completo: {len(to_classify)} para classificar, {skipped} já processados")
 
-    # ── FASE 2: Classificação IA paralela ───────────────────────────
-    print(f"\n[Fase 2/2] A classificar prioridade com IA ({PARALLEL_AI} workers)...")
-    classified = {}   # msg_id → (sender, subject, category)
+    # ── FASE 2: Regras determinísticas para prioridade ───────────────
+    print(f"\n[Fase 2/3] A aplicar regras determinísticas de prioridade...")
+    determined = {}   # msg_id → (sender, subject, priority)
+    needs_ai = []     # [(msg_id, sender, subject, body)]
 
-    ai_futures = {}
-    with ThreadPoolExecutor(max_workers=PARALLEL_AI) as pool:
-        for m_id, sender, subject, body in to_classify:
-            fut = pool.submit(_classify_priority, client, m_id, sender, subject, body)
-            ai_futures[fut] = m_id
+    for m_id, sender, subject, body in to_classify:
+        det = deterministic_classify(sender, subject)
+        if det and det.get("priority"):
+            determined[m_id] = (sender, subject, det["priority"])
+        else:
+            needs_ai.append((m_id, sender, subject, body))
 
-        done_count = 0
-        ai_total = len(to_classify)
-        for fut in as_completed(ai_futures):
-            done_count += 1
-            progress_bar(done_count, ai_total, 0)
-            try:
-                m_id, sender, subject, category = fut.result()
-                classified[m_id] = (sender, subject, category)
-            except Exception as _fb_err:
-                print(f"  ⚠️  FALLBACK — PODE TER ACONTECIDO UM ERRO AQUI: {_fb_err}")
-                stats["Erro"] += 1
+    print(f"  🎯 Regras: {len(determined)} com prioridade determinística")
+    print(f"  🤖 IA: {len(needs_ai)} precisam de IA")
 
-    print(f"\n  Classificação completa: {len(classified)} emails")
+    # Aplicar prioridades determinísticas
+    for m_id, (sender, subject, priority) in determined.items():
+        if not DRY_RUN:
+            apply_label(service, m_id, label_ids[priority], sender, subject)
+        print(f"  🎯 {priority}  {subject[:50]}")
+        stats[priority] = stats.get(priority, 0) + 1
+        stats["🎯 Regras (sem IA)"] += 1
 
-    # Aplicar labels (sequencial)
+    # ── FASE 3: Classificação IA (só para emails sem regra) ──────────
+    classified = {}
+    if needs_ai:
+        client = get_openai_client()
+        if not client:
+            print("  ⚠️  Sem OpenAI API key — emails sem regra ficam por classificar")
+        else:
+            print(f"\n[Fase 3/3] A classificar {len(needs_ai)} com IA ({PARALLEL_AI} workers)...")
+
+            ai_futures = {}
+            with ThreadPoolExecutor(max_workers=PARALLEL_AI) as pool:
+                for m_id, sender, subject, body in needs_ai:
+                    fut = pool.submit(_classify_priority, client, m_id, sender, subject, body)
+                    ai_futures[fut] = m_id
+
+                done_count = 0
+                ai_total = len(needs_ai)
+                for fut in as_completed(ai_futures):
+                    done_count += 1
+                    progress_bar(done_count, ai_total, 0)
+                    try:
+                        m_id, sender, subject, category = fut.result()
+                        classified[m_id] = (sender, subject, category)
+                    except Exception as _fb_err:
+                        print(f"  ⚠️  FALLBACK — PODE TER ACONTECIDO UM ERRO AQUI: {_fb_err}")
+                        stats["Erro"] += 1
+
+            print(f"\n  IA classificou: {len(classified)} emails")
+            stats["🤖 IA"] = len(classified)
+    else:
+        print(f"\n[Fase 3/3] Não precisa de IA — regras foram suficientes! 🎉")
+
+    # Aplicar labels da IA (sequencial)
     processed = 0
     for m_id, (sender, subject, category) in classified.items():
         processed += 1
@@ -1030,7 +1318,7 @@ def cmd_prioridade(service, limit=500):
 
     end_session()
     print(f"\n\n--- Prioridade completa ---")
-    print(f"  Processados: {processed} | Skipped: {skipped}")
+    print(f"  Processados: {len(determined) + len(classified)} | Skipped: {skipped}")
     for k, v in stats.items():
         if v > 0:
             print(f"  {k}: {v}")
